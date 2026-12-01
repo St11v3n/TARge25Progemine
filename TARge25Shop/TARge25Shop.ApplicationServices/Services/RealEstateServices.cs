@@ -67,6 +67,8 @@ namespace TARge25Shop.ApplicationServices.Services
             return realEstate;
         }
 
+        /*kui tuleb otsingus Id, mida ei ole andmebaasis olemas, siis peab
+        tegema veavaate.*/
         public async Task<RealEstate> DetailAsync(Guid id)
         {
             var realestate = await _context.RealEstates
