@@ -20,7 +20,7 @@ namespace TARge25Shop.ApplicationServices.Services
             _context = context;
             _fileServices = fileServices;
         }
-
+        //lubab null väärtusega Locationit ja BuildingType, vaja korda teha, et ei lubaks.
         public async Task<RealEstate> Create(RealEstateDto dto)
         {
             RealEstate realEstate = new();
