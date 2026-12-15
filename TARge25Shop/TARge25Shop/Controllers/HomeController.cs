@@ -16,10 +16,22 @@ namespace TARge25Shop.Controllers
             return View();
         }
 
+        public IActionResult Chat()
+        {
+            return View();
+        }
+
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public IActionResult Error()
         {
             return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+        }
+
+        public IActionResult StatusCode(int code)
+        {
+            ErrorViewModel result = new();
+            Response.StatusCode = code;
+            return View("~/Views/Shared/Error.cshtml", vm);
         }
     }
 }

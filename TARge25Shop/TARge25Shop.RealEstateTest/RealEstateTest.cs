@@ -223,7 +223,7 @@ namespace TARge25Shop.RealEstateTest
             {
                 Area = null,
                 Location = null,
-                RoomNumber = null,
+                //RoomNumber = null,
                 BuildingType = null,
                 CreatedAt = DateTime.MinValue,
                 ModifiedAt = DateTime.MinValue
