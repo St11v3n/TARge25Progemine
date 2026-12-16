@@ -5,7 +5,6 @@
     var user = await userManager.GetUserAsync(User);
 }
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -45,19 +44,18 @@
                             <li class="nav-item">
                                 <a class="nav-link text-dark" asp-area="" asp-controller="Email" asp-action="Index">Email</a>
                             </li>
-                            <li>
+                            <li class="nav-item">
                                 <a class="nav-link text-dark" asp-area="" asp-controller="Account" asp-action="ChangePassword">Change Password</a>
                             </li>
-                            <li>
+                            <li class="nav-item">
                                 <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Chat">Chat</a>
                             </li>
                             <li class="nav-item">
                                 <form method="post" asp-controller="Account" asp-action="Logout">
-                                    <button type="submit" class="btn bt-link">
+                                    <button type="submit" class="btn btn-link">
                                         Logout @user.Name
                                     </button>
                                 </form>
-                                <a class="nav-link text-dark" asp-area="" asp-controller="Account" asp-action="Logout">Logout</a>
                             </li>
                         }
                         else

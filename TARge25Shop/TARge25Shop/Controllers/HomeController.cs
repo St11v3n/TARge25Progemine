@@ -22,16 +22,17 @@ namespace TARge25Shop.Controllers
         }
 
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-        public IActionResult Error()
-        {
-            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
-        }
+       
 
-        public IActionResult StatusCode(int code)
+        public IActionResult Error(int? code = null)
         {
-            ErrorViewModel result = new();
-            Response.StatusCode = code;
-            return View("~/Views/Shared/Error.cshtml", vm);
+            var vm = new ErrorViewModel
+            {
+                Code = code,
+                RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier
+            };
+
+            return View(vm);
         }
     }
 }
