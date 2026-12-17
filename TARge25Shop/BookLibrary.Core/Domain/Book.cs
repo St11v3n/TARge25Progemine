@@ -7,6 +7,8 @@ namespace BookLibrary.Core.Domain
 {
     public class Book
     {
+        //get set laused võimaldavad rakendusel lugeda ning kirjutada väärtused, mis tulevad SQL tabelist,
+        //mis on seotud selle faili objektiga.
         public Guid Id { get; set; }
 
         public string Title { get; set; } = string.Empty;
