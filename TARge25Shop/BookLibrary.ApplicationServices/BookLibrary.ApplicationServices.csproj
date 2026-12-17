@@ -14,6 +14,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\BookLibrary.Core\BookLibrary.Core.csproj" />
+    <ProjectReference Include="..\BookLibrary.Data\BookLibrary.Data.csproj" />
   </ItemGroup>
 
 </Project>
