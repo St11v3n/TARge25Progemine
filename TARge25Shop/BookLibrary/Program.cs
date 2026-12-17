@@ -39,15 +39,21 @@ namespace BookLibrary
             //See on siis selleks, et URL-i kaudu otsustatakse, millist kontrollerit ja meetodit on vaja ning siis kuvatakse selle kaudu vaade.
             app.UseRouting();
 
-
+            //See on siis selleks, et kontrollida, kas kasutajal on õigust mingit asja puutuda (Kas tema on admin?)
             app.UseAuthorization();
 
+            //See võimaldab stiiliga seotud raamistikkul töötada rakenduses, mis asub wwwroot-is.
             app.MapStaticAssets();
+
+            //See siis teeb Home indeksi lehe peamiseks leheküljeks, mida läheb lahti rakenduse käivitamisel ning
+            //võimaldab ka oma stiiliga seotud raamistikud, mis asuvad wwwroot-is töötada rakendusega. See samuti ka
+            //ütleb, kuidas URL peab organiseeritud olema, ehk siis alguses peab olema kontroller, siis meetod ning pärast
+            // id, kuid see ei ole tähtis.
             app.MapControllerRoute(
                 name: "default",
                 pattern: "{controller=Home}/{action=Index}/{id?}")
                 .WithStaticAssets();
-
+            //See siis jooksutabki rakendust.
             app.Run();
         }
     }
