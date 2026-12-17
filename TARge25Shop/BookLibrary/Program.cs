@@ -1,3 +1,5 @@
+using BookLibrary.ApplicationServices.Services;
+using BookLibrary.Core.ServiceInterface;
 using BookLibrary.Data;
 using Microsoft.EntityFrameworkCore;
 
@@ -14,6 +16,10 @@ namespace BookLibrary
             // Add services to the container.
             //See võimaldab vaadete ja kontrollerite kasutust, kuna kasutasin projekti templati ASP.NET Core Web App, siis see automaatselt saab juba kasutada.
             builder.Services.AddControllersWithViews();
+
+            builder.Services.AddScoped<IBookServices, BookServices>();
+            builder.Services.AddScoped<ILoanServices, LoanServices>();
+            builder.Services.AddScoped<IReaderServices, ReaderServices>();
 
             //See võimaldab siis teenustele kui ka kontrolleritele kasutusele võtta BookLibraryContexti, kui on vaja.
             builder.Services.AddDbContext<BookLibraryContext>(options =>

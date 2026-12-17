@@ -10,4 +10,8 @@
     <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.16" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\BookLibrary.Core\BookLibrary.Core.csproj" />
+  </ItemGroup>
+
 </Project>

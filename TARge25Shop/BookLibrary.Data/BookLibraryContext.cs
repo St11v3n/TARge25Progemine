@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using BookLibrary.Core.Domain;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic; //Siin on juba eksisteerivad  namespace-id, mis on siia faili toodud kaustades using lauset. Need using laused võimaldavad kasutada
                                   //nende namespacite vahendid ilma uue
@@ -19,5 +20,9 @@ namespace BookLibrary.Data
         //BookLibraryContexti jaoks tänu nurksuludes lisatud klassile.
         public BookLibraryContext(DbContextOptions<BookLibraryContext> options)
             : base(options) { }
+
+        public DbSet<Book> Books { get; set; }
+        public DbSet<Loan> Loans { get; set; }
+        public DbSet<Reader> Readers { get; set; }
     }
 }
