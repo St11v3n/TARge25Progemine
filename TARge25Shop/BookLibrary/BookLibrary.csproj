@@ -21,4 +21,9 @@
     <ProjectReference Include="..\BookLibrary.Data\BookLibrary.Data.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Models\Loan\" />
+    <Folder Include="Models\Reader\" />
+  </ItemGroup>
+
 </Project>
