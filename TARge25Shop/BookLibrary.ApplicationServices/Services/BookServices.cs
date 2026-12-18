@@ -45,5 +45,16 @@ namespace BookLibrary.ApplicationServices.Services
             return book;
 
         }
+
+        //Siin on siis meetod raamatute leidmiseks ilmumisaasta kaudu. Ehk siis otsitakse Books listist kõik raamatud,
+        //millel on sama ilmumisaasta, mida kasutaja on valinud ning pantakse neid listina ja siis seda listi tagastakse.
+        public async Task<List<Book>> FindBooksByPublishedYear(int PublishedYear)
+        {
+            var books = await _context.Books
+                .Where(x => x.PublishedYear == PublishedYear)
+                .ToListAsync();
+
+            return books;
+        }
     }
 }
