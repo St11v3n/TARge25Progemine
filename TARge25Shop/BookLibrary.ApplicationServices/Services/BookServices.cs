@@ -21,5 +21,29 @@ namespace BookLibrary.ApplicationServices.Services
             _context = context;
         }
 
+        //Siin on siis raamatu loomise meetod. Async on olemas, et selle meetodi tegemisel, kõik muud protsessid saavad edasi jätkata isegi kui see meetod ei ole oam tegevusi lõpetanud
+        //veel. Koostakse muutuja book, mille andmetüüp on siis Book, ning vajab Create parameetreid, mis tuleb andmetüübilt BookDto ning selle muutuja on siis dto. Kui kõik vajaminevaid andmed
+        //on saanud oma andmed, siis lisatakse see book _contextile, spetsiifiliselt listile Books ning salvestatakse muudatused _context muutujale ja siis tagastakse
+        //muutujat book.
+        public async Task<Book> Create(BookDto dto)
+        {
+
+            Book book = new();
+
+            book.Id = Guid.NewGuid();
+
+            book.Title = dto.Title;
+
+            book.Author = dto.Author;
+
+            book.PublishedYear = dto.PublishedYear;
+
+            book.IsAvailable = true;
+
+            _context.Books.Add(book);
+            await _context.SaveChangesAsync();
+            return book;
+
+        }
     }
 }
