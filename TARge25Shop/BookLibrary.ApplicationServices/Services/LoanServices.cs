@@ -1,4 +1,3 @@
-﻿using BookLibrary.Core.ServiceInterface;
 ﻿using BookLibrary.Core.Domain;
 using BookLibrary.Core.Dto;
 using BookLibrary.Core.ServiceInterface;
@@ -12,5 +11,11 @@ namespace BookLibrary.ApplicationServices.Services
 {
     public class LoanServices : ILoanServices
     {
+        private readonly BookLibraryContext _context;
+
+        public LoanServices( BookLibraryContext context)
+        {
+            _context = context;
+        }
     }
 }
