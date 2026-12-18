@@ -67,5 +67,14 @@ namespace BookLibrary.ApplicationServices.Services
             return book;
         }
 
+        //Siin on meetod raamatute leidmiseks, mis on laenatud. Otsitakse Books listist raamatuid, filtriga, kus IsAvailable on false. Siis, neid kõik pantakse listi ja siis
+        //seda listi tagastakse.
+        public async Task<List<Book>> FindBooksByIsNotAvailable(bool IsAvailable)
+        {
+            var is_not_available = await _context.Books
+            .Where(x => x.IsAvailable == false)
+            .ToListAsync();
+            return is_not_available;
+        }
     }
 }
