@@ -93,5 +93,23 @@ namespace BookLibrary.ApplicationServices.Services
 
         }
 
+        public async Task<Book> DeleteBook(BookDto dto)
+        {
+            var result = await _context.Books
+                .FirstOrDefaultAsync(x => x.Id == dto.Id);
+
+            if (result.IsAvailable == false)
+            {
+                throw new Exception("Book is being borrowed, hence cant be deleted.");
+            }
+
+            _context.Books.Remove(result);
+
+            await _context.SaveChangesAsync();
+
+            return result;
+        }
+
+
     }
 }
