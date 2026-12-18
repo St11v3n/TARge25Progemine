@@ -56,5 +56,16 @@ namespace BookLibrary.ApplicationServices.Services
 
             return books;
         }
+
+        //Siin on meetod raamatu leidmiseks pealkirja kaudu. Otsitakse Books listist kõige esimese raamatu, mis tuleb selle pealkirjaga, mida
+        //kasutaja on valinud ning tagastakse seda.
+        public async Task<Book> FindABookByTitle(string Title)
+        {
+            var book = await _context.Books
+                .FirstOrDefaultAsync(x  => x.Title == Title);
+
+            return book;
+        }
+
     }
 }
