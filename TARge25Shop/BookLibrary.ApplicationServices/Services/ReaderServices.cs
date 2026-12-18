@@ -10,5 +10,11 @@ namespace BookLibrary.ApplicationServices.Services
 {
     public class ReaderServices : IReaderServices
     {
+        private readonly BookLibraryContext _context;
+
+        public ReaderServices(BookLibraryContext context)
+        {
+            _context = context;
+        }
     }
 }
