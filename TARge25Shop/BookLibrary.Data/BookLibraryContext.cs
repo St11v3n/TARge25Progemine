@@ -11,11 +11,10 @@ using System.Text;
 
 namespace BookLibrary.Data
 {
-    //BookLibraryContext konstruktor, mis kasutab kõike vahendeid, mida DbContextil on olemas.
+    //BookLibraryContext klass, mis kasutab kõike vahendeid, mida DbContextil on olemas.
     public class BookLibraryContext : DbContext
     {
         //DbContextOptions siin on siis kontainer, kuhu options läheb ning <BookLibraryContext> siis määrab, millele DbContextOptions kontainer kuulub.
-
         //Iga kord, kui rakendust alustatakse, Program.cs koostab andmebaasi seaded ning need seaded pantakse DbContextOptions kontainerile, mis on määratud ainult
         //BookLibraryContexti jaoks tänu nurksuludes lisatud klassile.
         public BookLibraryContext(DbContextOptions<BookLibraryContext> options)
