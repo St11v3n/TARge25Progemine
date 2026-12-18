@@ -76,5 +76,22 @@ namespace BookLibrary.ApplicationServices.Services
             .ToListAsync();
             return is_not_available;
         }
+
+        
+        public async Task<Book> ChangeBookTitle(BookDto dto)
+        {
+            var result = await _context.Books
+                 .FirstOrDefaultAsync(x => x.Id == dto.Id);
+
+            result.Title = dto.Title;
+
+            _context.Books.Update(result);
+
+            await _context.SaveChangesAsync();
+
+            return result;
+
+        }
+
     }
 }
