@@ -16,5 +16,18 @@ namespace BookLibrary.ApplicationServices.Services
         {
             _context = context;
         }
+
+        public async Task<Reader> AddReader(ReaderDto dto)
+        {
+            Reader reader = new();
+
+            reader.Id = Guid.NewGuid();
+            reader.FullName = dto.FullName;
+            reader.Email = dto.Email;
+
+            _context.Readers.Add(reader);
+            await _context.SaveChangesAsync();
+            return reader;
+        }
     }
 }
