@@ -81,6 +81,38 @@ namespace BookLibrary.Controllers
 
             return RedirectToAction(nameof(Index));
         }
+
+
+        [HttpGet]
+        public IActionResult Create()
+        {
+            LoanCreateViewModel result = new();
+
+            return View("Create", result);
+        }
+
+        [HttpPost]
+        public async Task <IActionResult> Create(LoanCreateViewModel vm)
+        {
+            var dto = new LoanDto
+            {
+                Id = vm.Id,
+                BookId = vm.BookId,
+                ReaderId = vm.ReaderId,
+                LoanDate = vm.LoanDate,
+                ReturnDate = vm.ReturnDate
+
+            };
+
+            var result = await _loanServices.Create(dto);
+
+            if (result == null)
+            {
+                return RedirectToAction(nameof(Index));
+            }
+
+            return RedirectToAction(nameof(Index));
+        }
         }
     }
 }
