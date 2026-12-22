@@ -10,7 +10,12 @@ namespace BookLibrary.Controllers
 {
     public class ReaderController : Controller
     {
-        public IActionResult Index()
+        private readonly IReaderServices _readerServices;
+
+        public ReaderController(IReaderServices readerServices)
+        {
+            _readerServices = readerServices;
+        }
         {
             return View();
         }
