@@ -48,12 +48,65 @@ namespace BookLibrary.ApplicationServices.Services
 
         }
 
+        public async Task <List<Loan>> GetAllLoans()
+        {
+            var get_all_loans = await _context.Loans.ToListAsync();
 
-
-
-
+            return get_all_loans;
         }
 
-        
+        public async Task <Loan> GetLoanById(Guid id)
+        {
+            var get_loan_by_id = await _context.Loans
+                .FirstOrDefaultAsync(x => x.Id == id);
+
+            return get_loan_by_id;
+        }
+
+        public async Task<Loan> Create(LoanDto dto)
+
+        {
+            Loan loan = new();
+
+            loan.Id = Guid.NewGuid();
+            loan.BookId = dto.BookId;
+            loan.ReaderId = dto.ReaderId;
+            loan.LoanDate = dto.LoanDate;
+            loan.ReturnDate = null;
+
+            var book = await _context.Books.FirstOrDefaultAsync(x => x.Id == loan.BookId);
+
+            if (book == null || !book.IsAvailable)
+            {
+                return null;
+            }
+
+            book.IsAvailable = false;
+
+            _context.Loans.Add(loan);
+            await _context.SaveChangesAsync();
+            return loan;
+        }
+
+        public async Task<Loan> Delete(Guid id)
+        {
+            var result = await _context.Loans.FirstOrDefaultAsync(x =>x.Id == id);
+
+            _context.Loans.Remove(result);
+
+            var book = await _context.Books.FirstOrDefaultAsync(x =>x.Id == result.BookId);
+
+            if (result.ReturnDate == null)
+            { 
+                book.IsAvailable = true;
+            }
+
+            await _context.SaveChangesAsync();
+
+            return result;
+        }
+
+
+
     }
 }
