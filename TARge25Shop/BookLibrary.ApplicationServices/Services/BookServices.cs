@@ -78,7 +78,7 @@ namespace BookLibrary.ApplicationServices.Services
         }
 
         
-        public async Task<Book> ChangeBookTitle(BookDto dto)
+        public async Task<Book> ChangeTitle(BookDto dto)
         {
             var result = await _context.Books
                  .FirstOrDefaultAsync(x => x.Id == dto.Id);
@@ -93,10 +93,10 @@ namespace BookLibrary.ApplicationServices.Services
 
         }
 
-        public async Task<Book> DeleteBook(BookDto dto)
+        public async Task<Book> Delete(Guid id)
         {
             var result = await _context.Books
-                .FirstOrDefaultAsync(x => x.Id == dto.Id);
+                .FirstOrDefaultAsync(x => x.Id == id);
 
             if (result.IsAvailable == false)
             {
@@ -108,6 +108,21 @@ namespace BookLibrary.ApplicationServices.Services
             await _context.SaveChangesAsync();
 
             return result;
+        }
+
+        public async Task<List<Book>> GetAllBooks()
+        {
+            var get_all_books = await _context.Books.ToListAsync();
+
+            return get_all_books;
+        }
+
+        public async Task<Book> GetBookById(Guid id)
+        {
+            var get_book_by_id = await _context.Books
+                .FirstOrDefaultAsync(x => x.Id == id);
+
+            return get_book_by_id;
         }
 
 
