@@ -27,19 +27,15 @@ namespace BookLibrary.ApplicationServices.Services
             return loans_by_readerid;
         }
 
-        public async Task<Loan> MarkTheBookAsReturnedAndSaveTheReturnDate(LoanDto dto)
+        public async Task<Loan> MarkTheBookAsReturnedAndSaveTheReturnDate(Guid id)
         {
-            Loan loan = new();
+            var loan = await _context.Loans.FirstOrDefaultAsync(x => x.Id == id);
 
-            loan.Id = dto.Id;
-            loan.BookId = dto.BookId;
-            loan.ReaderId = dto.ReaderId;
-            loan.LoanDate = dto.LoanDate;
             loan.ReturnDate = DateTime.Now;
 
             _context.Loans.Update(loan);
 
-            var book = await _context.Books.FirstOrDefaultAsync(x => x.Id == dto.BookId);
+            var book = await _context.Books.FirstOrDefaultAsync(x => x.Id == loan.BookId);
 
             
 
@@ -50,6 +46,7 @@ namespace BookLibrary.ApplicationServices.Services
             return loan;
 
 
+        }
 
 
 
