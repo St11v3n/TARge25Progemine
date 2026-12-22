@@ -99,8 +99,47 @@ namespace BookLibrary.Controllers
             return View(vm);
 
         }
+
+        [HttpGet]
+        public async Task <IActionResult> ChangeTitle(Guid id)
         {
-            return View();
+            var book = await _bookServices.GetBookById(id);
+
+
+            if (book == null)
+            {
+                return NotFound();
+            }
+
+            var vm = new BookUpdateViewModel()
+            {
+                Id = book.Id,
+                Title = book.Title,
+                Author = book.Author,
+                PublishedYear = book.PublishedYear,
+                IsAvailable = book.IsAvailable
+            };
+
+            return View(vm);
+
+
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> ChangeTitle(BookUpdateViewModel vm)
+        {
+            var dto = new BookDto
+            {
+                Id = vm.Id,
+                Title = vm.Title,
+                Author = vm.Author,
+                PublishedYear = vm.PublishedYear,
+                IsAvailable = vm.IsAvailable
+            };
+
+            var result = await _bookServices.ChangeTitle(dto);
+
+            return RedirectToAction(nameof(Index));
         }
     }
 }
