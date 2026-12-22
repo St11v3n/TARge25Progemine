@@ -152,5 +152,45 @@ namespace BookLibrary.Controllers
 
             return View("BooksByIsNotAvailable", result);
         }
+
+        [HttpGet]
+        public async Task<IActionResult> Delete(Guid id)
+        {
+            var book = await _bookServices.GetBookById(id);
+
+            if (book == null)
+            {
+                return NotFound();
+            }
+
+            var vm = new BookDeleteViewModel
+            {
+                Id = book.Id,
+                Title = book.Title,
+                Author = book.Author,
+                PublishedYear = book.PublishedYear,
+                IsAvailable = book.IsAvailable
+            };
+
+            return View("Delete", vm);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> DeleteConfirmation(Guid id)
+        {
+            
+
+            var result = await _bookServices.Delete(id);
+
+            return RedirectToAction(nameof(Index));
+        }
+
+
+
+
+        
+
+
+
     }
 }
