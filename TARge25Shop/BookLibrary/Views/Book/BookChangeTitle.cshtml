@@ -1,0 +1,42 @@
+﻿@model BookLibrary.Models.Book.BookUpdateViewModel
+
+<h1>Change Title</h1>
+
+<form method="post">
+    <input asp-for="Id" type="hidden" />
+
+    <div class="form-group row">
+        <label asp-for="Title" class="col-sm-2 form-label"></label>
+        <div class="col-sm-10">
+            <input asp-for="Title" class="form-control"/>
+
+        </div>
+    </div>
+
+    <div class="form-group row">
+        <label asp-for="Author" class="col-sm-2 form-label"></label>
+        <div class="col-sm-10">
+            @Html.DisplayFor(model => model.Author)
+
+        </div>
+    </div>
+
+    <div class="form-group row">
+        <label asp-for="PublishedYear" class="col-sm-2 form-label"></label>
+        <div class="col-sm-10">
+            @Html.DisplayFor(model => model.PublishedYear)
+
+        </div>
+    </div>
+
+    <div class="form-group row">
+        <label asp-for="Author" class="col-sm-2 form-label"></label>
+        <div class="col-sm-10">
+            @Html.DisplayFor(model => model.IsAvailable)
+
+        </div>
+    </div>
+
+    <input asp-action="ChangeBookTitle" asp-controller="Book" type="submit" class="btn btn-primary" value="Save"/>
+    <a asp-action="Index" asp-controller="Book" class="btn btn-primary"></a>
+</form>

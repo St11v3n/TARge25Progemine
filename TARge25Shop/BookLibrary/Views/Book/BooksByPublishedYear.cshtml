@@ -1,0 +1,38 @@
+﻿@model IEnumerable<BookLibrary.Models.Book.BookDetailsViewModel>
+
+@{
+    short rowNumber = 1;
+}
+
+<div class="h1">
+    Books By Published Year
+</div>
+
+<table class="table table-hover">
+    <thead>
+        <tr>
+            <th scope="col">Nr</th>
+            <th scope="col">Title</th>
+            <th scope="col">Author</th>
+            <th scope="col">PublishedYear</th>
+            <th scope="col">IsAvailable</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var book in Model)
+        {
+            <tr>
+                <td>@rowNumber</td>
+                <td>@book.Title</td>
+                <td>@book.Author</td>
+                <td>@book.PublishedYear</td>
+                <td>@book.IsAvailable</td>
+            </tr>
+            rowNumber += 1;
+        }
+
+        
+    </tbody>
+</table>
+
+<a asp-action="Index" asp-controller="Book" class="btn btn-primary">Back</a>

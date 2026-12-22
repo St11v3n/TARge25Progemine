@@ -1,0 +1,61 @@
+﻿@model IEnumerable<BookLibrary.Models.Book.BookIndexViewModel>
+
+<div>
+    <a asp-action="Create" asp-controller="Book" type="submit" class="btn btn-primary">Create</a>
+</div>
+
+<div>
+    <a asp-action="FindBooksByIsNotAvailable" asp-controller="Book" type="submit">Find Books That Are Borrowed</a>
+</div>
+
+<div>
+    <form asp-action="FindBooksByPublishedYear" asp-controller="Book" method="get">
+        <input type="number" name="PublishedYear" placeholder="Add a published year..." required />
+        <button type="submit" class="btn btn-primary">Search By Year</button>
+    </form>
+</div>
+
+<div>
+    <form asp-action="FindABookByTitle" asp-controller="Book" method="get"></form>
+    <input type="text" name="Title" placeholder="Add a name of the book...."/>
+    <button type="submit" class="btn btn-primary"></button>
+</div>
+
+@{
+    short rowNumber = 1;
+}
+
+<div class="h1">
+    Books
+</div>
+
+<table class="table table-hover">
+    <thead>
+        <tr>
+            <th scope="col">Nr</th>
+            <th scope="col">Title</th>
+            <th scope="col">Author</th>
+            <th scope="col">PublishedYear</th>
+            <th scope="col">IsAvailable</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var book in Model)
+        {
+            <tr>
+                <td>@rowNumber</td>
+                <td>@book.Title</td>
+                <td>@book.Author</td>
+                <td>@book.PublishedYear</td>
+                <td>@book.IsAvailable</td>
+                <td>
+                    <a asp-action="ChangeTitle" asp-controller="Book" asp-route-id="@book.Id" class="btn btn-primary">Change Title</a>
+                    <a asp-action="Delete" asp-controller="Book" asp-route-id="@book.Id" class="btn btn-danger">Delete</a>
+                </td>
+            </tr>
+            rowNumber += 1;
+        }
+    </tbody>
+
+</table>
+

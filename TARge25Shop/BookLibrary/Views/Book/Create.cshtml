@@ -1,0 +1,42 @@
+﻿@model BookLibrary.Models.Book.BookCreateViewModel
+
+<div class="h1">
+    Create A Book
+</div>
+
+
+<form method="post">
+    <input asp-for="Id" type="hidden" />
+
+    <div class="form-group row">
+        <label asp-for="Title" class="col-sm-2 col-form-label"></label>
+        <div class="col-sm-10">
+            <input asp-for="Title" class="form-control" />
+        </div>
+    </div>
+
+    <div class="form-group row">
+        <label asp-for="Author" class="col-sm-2 col-form-label"></label>
+        <div class="col-sm-10">
+            <input asp-for="Author" class="form-control" />
+        </div>
+    </div>
+
+    <div class="form-group row">
+        <label asp-for="PublishedYear" class="col-sm-2 col-form-label"></label>
+        <div class="col-sm-10">
+            <input asp-for="PublishedYear" class="form-control" />
+        </div>
+    </div>
+
+    <div class="form-group row">
+        <label asp-for="IsAvailable" class="col-sm-2 col-form-label"></label>
+        <div class="col-sm-10">
+            <input asp-for="IsAvailable" class="form-check-input" />
+        </div>
+    </div>
+
+    <input asp-action="Create" asp-controller="Book" type="submit" class="btn btn-success" value="Create" />
+
+    <a asp-action="Index" asp-controller="Book" class="btn btn-secondary">Back to List</a>
+</form>
