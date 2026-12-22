@@ -63,6 +63,17 @@ namespace BookLibrary.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        [HttpGet]
+        public async Task <IActionResult> FindBooksByPublishedYear(int PublishedYear)
+        {
+            var search_by_published_year = await _bookServices.FindBooksByPublishedYear(PublishedYear);
+
+            var result = search_by_published_year.Select(x => new BookDetailsViewModel
+            { Id = x.Id, Title = x.Title, Author = x.Author, PublishedYear = x.PublishedYear, IsAvailable = x.IsAvailable }).ToList();
+
+            return View("BooksByPublishedYear", result);
+        }
+
         {
             return View();
         }
