@@ -74,6 +74,31 @@ namespace BookLibrary.Controllers
             return View("BooksByPublishedYear", result);
         }
 
+        [HttpGet]
+        public async Task <IActionResult> FindABookByTitle (string Title)
+        {
+            var find_book_by_title = await _bookServices.FindABookByTitle(Title);
+
+            if (find_book_by_title == null)
+            {
+                return NotFound();
+            }
+
+            var vm = new BookDetailsViewModel();
+
+            vm.Id = find_book_by_title.Id;
+
+            vm.Title = find_book_by_title.Title;
+
+            vm.Author = find_book_by_title.Author;
+
+            vm.PublishedYear = find_book_by_title.PublishedYear;
+
+            vm.IsAvailable = find_book_by_title.IsAvailable;
+
+            return View(vm);
+
+        }
         {
             return View();
         }
