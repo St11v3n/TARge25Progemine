@@ -34,6 +34,35 @@ namespace BookLibrary.Controllers
             return View(result);
             
         }
+
+        [HttpGet]
+        public IActionResult Create()
+        {
+            BookCreateViewModel result = new();
+            return View("Create", result);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Create(BookCreateViewModel vm)
+        {
+            var dto = new BookDto
+            {
+                Id = vm.Id,
+                Title = vm.Title,
+                Author = vm.Author,
+                PublishedYear = vm.PublishedYear,
+                IsAvailable = vm.IsAvailable
+            };
+
+            var result = await _bookServices.Create(dto);
+
+            if (result == null)
+            {
+                return RedirectToAction(nameof(Index));
+            }
+            return RedirectToAction(nameof(Index));
+        }
+
         {
             return View();
         }
