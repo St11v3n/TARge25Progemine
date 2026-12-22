@@ -141,5 +141,16 @@ namespace BookLibrary.Controllers
 
             return RedirectToAction(nameof(Index));
         }
+
+        [HttpGet]
+        public async Task<IActionResult> FindBooksByIsNotAvailable(bool IsNotAvailable)
+        {
+            var find_book_by_is_not_available = await _bookServices.FindBooksByIsNotAvailable(IsNotAvailable);
+
+            var result = find_book_by_is_not_available.Select(x => new BookDetailsViewModel
+            { Id = x.Id, Title = x.Title, Author = x.Author, PublishedYear = x.PublishedYear, IsAvailable = x.IsAvailable }).ToList();
+
+            return View("BooksByIsNotAvailable", result);
+        }
     }
 }
