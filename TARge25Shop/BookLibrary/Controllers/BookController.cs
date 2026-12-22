@@ -9,7 +9,13 @@ namespace BookLibrary.Controllers
 {
     public class BookController : Controller
     {
-        public IActionResult Index()
+        private readonly IBookServices _bookServices;
+
+
+        public BookController(IBookServices bookServices)
+        {
+            _bookServices = bookServices;
+        }
         {
             return View();
         }
