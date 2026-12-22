@@ -1,0 +1,48 @@
+﻿@model IEnumerable<BookLibrary.Models.Loan.LoanIndexViewModel>
+
+<div>
+    <a asp-action="Create" asp-controller="Loan" type="submit" class="btn btn-primary">Create</a>
+</div>
+
+<form asp-action="FindAllLoansByReaderId" asp-controller="Loan" method="get">
+    <input type="text" name="ReaderId" placeholder="Type in the ReaderId..." required />
+    <button type="submit" class="btn btn-primary">Find Loans By ReaderId</button>
+</form>
+
+@{
+    short rowNumber = 1;
+}
+
+<div class="h1">
+    Loans
+</div>
+
+<table class="table table-hover">
+    <thead>
+        <tr>
+            <th scope="col">Nr</th>
+            <th scope="col">BookId</th>
+            <th scope="col">ReaderId</th>
+            <th scope="col">LoanDate</th>
+            <th scope="col">ReturnDate</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var loan in Model)
+        {
+            <tr>
+                <td>@rowNumber</td>
+                <td>@loan.BookId</td>
+                <td>@loan.ReaderId</td>
+                <td>@loan.LoanDate</td>
+                <td>@loan.ReturnDate</td>
+                <td>
+                    <a asp-action="MarkTheBookAsReturnedAndSaveTheReturnDate" asp-controller="Loan" asp-route-id="@loan.Id" class="btn btn-primary">Mark As Returned</a>
+                    <a asp-action="Delete" asp-controller="Loan" asp-route-id="@loan.Id" class="btn btn-danger">Delete</a>
+                </td>
+            </tr>
+            rowNumber += 1;
+        }
+    </tbody>
+
+</table>

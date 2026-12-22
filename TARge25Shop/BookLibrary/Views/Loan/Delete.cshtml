@@ -1,0 +1,47 @@
+﻿@model BookLibrary.Models.Loan.LoanDeleteViewModel
+
+<h1>Delete A Loan</h1>
+
+<div>
+    <dl class="row">
+        <div class="form-group row">
+            <label asp-for="Id" class="col-sm-2 col-form-label"></label>
+            @Html.DisplayFor(model => model.Id)
+        </div>
+    </dl>
+
+    <dl class="row">
+        <div class="form-group row">
+            <label asp-for="ReaderId" class="col-sm-2 col-form-label"></label>
+            @Html.DisplayFor(model => model.ReaderId)
+        </div>
+    </dl>
+
+    <dl class="row">
+        <div class="form-group row">
+            <label asp-for="BookId" class="col-sm-2 col-form-label"></label>
+            @Html.DisplayFor(model => model.BookId)
+        </div>
+    </dl>
+
+    <dl class="row">
+        <div class="form-group row">
+            <label asp-for="LoanDate" class="col-sm-2 col-form-label"></label>
+            @Html.DisplayFor(model => model.LoanDate)
+        </div>
+    </dl>
+
+    <dl class="row">
+        <div class="form-group row">
+            <label asp-for="ReturnDate" class="col-sm-2 col-form-label"></label>
+            @Html.DisplayFor(model => model.ReturnDate)
+        </div>
+    </dl>
+
+    <form asp-action="DeleteConfirmation">
+        <input type="hidden" asp-for="Id" />
+        <input type="submit" value="Delete" class="btn btn-danger" />
+        <a asp-action="Index" asp-controller="Loan" class="btn btn-success">Back</a>
+    </form>
+
+</div>
