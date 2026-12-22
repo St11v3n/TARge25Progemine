@@ -14,6 +14,6 @@ namespace BookLibrary.Core.Domain
 
         public DateTime LoanDate { get; set; }
 
-        public DateTime ReturnDate { get; set; }
+        public DateTime? ReturnDate { get; set; }
     }
 }
