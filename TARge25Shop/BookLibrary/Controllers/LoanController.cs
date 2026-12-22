@@ -19,8 +19,24 @@ namespace BookLibrary.Controllers
 
 
         }
+        public async Task<IActionResult> Index()
         {
-            return View();
+            var get_all_loans = await _loanServices.GetAllLoans();
+
+            var result = get_all_loans.Select(x => new LoanIndexViewModel
+            {
+                Id = x.Id,
+                BookId = x.BookId,
+                ReaderId = x.ReaderId,
+                LoanDate = x.LoanDate,
+                ReturnDate = x.ReturnDate,
+
+
+
+            });
+
+            return View(result);
+        }
         }
     }
 }
