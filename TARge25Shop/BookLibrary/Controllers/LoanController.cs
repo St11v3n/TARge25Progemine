@@ -113,6 +113,36 @@ namespace BookLibrary.Controllers
 
             return RedirectToAction(nameof(Index));
         }
+
+
+        [HttpGet]
+        public async Task<IActionResult> Delete(Guid id)
+        {
+            var loan = await _loanServices.GetLoanById(id);
+
+            if (loan == null)
+            {
+                return NotFound();
+            }
+
+            var vm = new LoanDeleteViewModel
+            {
+                Id = id,
+                BookId = loan.BookId,
+                ReaderId = loan.ReaderId,
+                LoanDate = loan.LoanDate,
+                ReturnDate = loan.ReturnDate
+            };
+
+            return View("Delete", vm);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> DeleteConfirmation(Guid id)
+        {
+            var result = await _loanServices.Delete(id);
+
+            return RedirectToAction(nameof(Index));
         }
     }
 }
