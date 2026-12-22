@@ -10,7 +10,15 @@ namespace BookLibrary.Core.ServiceInterface
     {
         Task<List<Loan>> FindAllLoansByReaderId(Guid ReaderId);
 
-        Task<Loan> MarkTheBookAsReturnedAndSaveTheReturnDate(LoanDto dto);
+        Task<Loan> MarkTheBookAsReturnedAndSaveTheReturnDate(Guid id);
+
+        Task<List<Loan>> GetAllLoans();
+
+        Task<Loan> GetLoanById(Guid Id);
+
+        Task<Loan> Create(LoanDto dto);
+
+        Task<Loan> Delete(Guid id);
 
 
     }

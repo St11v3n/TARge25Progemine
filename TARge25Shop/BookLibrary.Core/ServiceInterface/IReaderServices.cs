@@ -8,6 +8,12 @@ namespace BookLibrary.Core.ServiceInterface
 {
     public interface IReaderServices
     {
-        Task<Reader> AddReader(ReaderDto dto);
+        Task<Reader> Create(ReaderDto dto);
+
+        Task<List<Reader>> GetAllReaders();
+
+        Task<Reader> GetReaderById(Guid id);
+
+        Task<Reader> Delete(Guid id);
     }
 }

@@ -16,9 +16,15 @@ namespace BookLibrary.Core.ServiceInterface
 
         Task<List<Book>> FindBooksByIsNotAvailable(bool IsAvailable);
 
-        Task<Book> ChangeBookTitle(BookDto dto);
+        Task<Book> ChangeTitle(BookDto dto);
 
-        Task<Book> DeleteBook(BookDto dto);
+        Task<Book> Delete(Guid id);
+
+        Task<List<Book>> GetAllBooks();
+
+        Task<Book> GetBookById(Guid id);
+
+
 
 
 
