@@ -16,8 +16,19 @@ namespace BookLibrary.Controllers
         {
             _readerServices = readerServices;
         }
+
+        public async Task<IActionResult> Index()
         {
-            return View();
+            var readers = await _readerServices.GetAllReaders();
+
+            var result = readers.Select(x => new ReaderIndexViewModel
+            {
+                Id = x.Id,
+                FullName = x.FullName,
+                Email = x.Email
+            });
+
+            return View(result);
         }
     }
 }
