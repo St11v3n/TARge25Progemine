@@ -61,5 +61,33 @@ namespace BookLibrary.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        [HttpGet]
+        public async Task<IActionResult> Delete(Guid id)
+        {
+            var reader = await _readerServices.GetReaderById(id);
+
+            if (reader == null)
+            {
+                return NotFound();
+            }
+
+            var vm = new ReaderDeleteViewModel
+            {
+                Id = reader.Id,
+                FullName = reader.FullName,
+                Email = reader.Email
+            };
+
+            return View("Delete", vm);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> DeleteConfirmation(Guid id)
+        {
+            var result = await _readerServices.Delete(id);
+
+            return RedirectToAction(nameof(Index));
+        }
+
     }
 }
