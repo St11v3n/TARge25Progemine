@@ -10,7 +10,15 @@ namespace BookLibrary.Controllers
 {
     public class LoanController : Controller
     {
-        public IActionResult Index()
+        private readonly ILoanServices _loanServices;
+
+
+        public LoanController(ILoanServices loanServices)
+        {
+            _loanServices = loanServices;
+
+
+        }
         {
             return View();
         }
