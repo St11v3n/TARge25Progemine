@@ -37,6 +37,18 @@ namespace BookLibrary.Controllers
 
             return View(result);
         }
+
+        [HttpGet]
+        public async Task<IActionResult> FindAllLoansByReaderId(Guid ReaderId)
+        {
+            var get_loans_by_reader_id = await _loanServices.FindAllLoansByReaderId(ReaderId);
+
+            var result = get_loans_by_reader_id.Select(x => new LoanDetailsViewModel
+            { Id = x.Id, BookId = x.BookId, ReaderId = x.ReaderId, LoanDate = x.LoanDate, ReturnDate = x.ReturnDate }).ToList();
+
+            return View(result);
+
+        }
         }
     }
 }
