@@ -82,7 +82,7 @@ namespace BookLibrary.Controllers
 
             if (find_book_by_title == null)
             {
-                return NotFound();
+                return RedirectToAction(nameof(Index));
             }
 
             var vm = new BookDetailsViewModel();
