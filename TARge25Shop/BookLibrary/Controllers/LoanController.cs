@@ -1,9 +1,11 @@
-﻿using BookLibrary.Core.Domain;
+﻿using BookLibrary.ApplicationServices.Services;
+using BookLibrary.Core.Domain;
 using BookLibrary.Core.Dto;
 using BookLibrary.Core.ServiceInterface;
 using BookLibrary.Data;
 using BookLibrary.Models.Book;
 using BookLibrary.Models.Loan;
+using BookLibrary.Models.Reader;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BookLibrary.Controllers
