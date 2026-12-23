@@ -146,5 +146,30 @@ namespace BookLibrary.Controllers
 
             return RedirectToAction(nameof(Index));
         }
+
+        [HttpGet]
+        public async Task<IActionResult> Details(Guid id)
+        {
+            var details = await _loanServices.GetLoanById(id);
+
+            if (details == null)
+            {
+                return NotFound();
+            }
+
+            var vm = new LoanDetailsViewModel
+            {
+                Id = details.Id,
+                BookId = details.BookId,
+                ReaderId = details.ReaderId,
+                LoanDate = details.LoanDate,
+                ReturnDate = details.ReturnDate
+            };
+
+            return View("Details", vm);
+
+
+
+        }
     }
 }
