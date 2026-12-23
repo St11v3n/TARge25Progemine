@@ -101,7 +101,7 @@ namespace BookLibrary.Controllers
                 Id = vm.Id,
                 BookId = vm.BookId,
                 ReaderId = vm.ReaderId,
-                LoanDate = vm.LoanDate,
+                LoanDate = DateTime.Now,
                 ReturnDate = vm.ReturnDate
 
             };
