@@ -1,0 +1,28 @@
+﻿@model BookLibrary.Models.Reader.ReaderDetailsViewModel
+
+<h1>Reader Details</h1>
+
+<div>
+    <dl class="row">
+        <div class="form-group row">
+            <label asp-for="Id" class="col-sm-2 col-form-label"></label>
+            @Html.DisplayFor(model => model.Id)
+        </div>
+    </dl>
+
+    <dl class="row">
+        <div class="form-group row">
+            <label asp-for="FullName" class="col-sm-2 col-form-label"></label>
+            @Html.DisplayFor(model => model.FullName)
+        </div>
+    </dl>
+
+    <dl class="row">
+        <div class="form-group row">
+            <label asp-for="Email" class="col-sm-2 col-form-label"></label>
+            @Html.DisplayFor(model => model.Email)
+        </div>
+    </dl>
+    <a asp-action="Index" asp-controller="Reader" class="btn btn-success">Back</a>
+</div>
+

@@ -1,0 +1,36 @@
+﻿@model BookLibrary.Models.Book.BookDetailsViewModel
+
+<h1>Book Details</h1>
+
+<div>
+    <dl class="row">
+        <div class="form-group row">
+            <label asp-for="Id" class="col-sm-2 col-form-label"></label>
+            @Html.DisplayFor(model => model.Id)
+        </div>
+    </dl>
+
+    <dl class="row">
+        <div class="form-group row">
+            <label asp-for="Title" class="col-sm-2 col-form-label"></label>
+            @Html.DisplayFor(model => model.Title)
+        </div>
+    </dl>
+
+    <dl class="row">
+        <div class="form-group row">
+            <label asp-for="Author" class="col-sm-2 col-form-label"></label>
+            @Html.DisplayFor(model => model.Author)
+        </div>
+    </dl>
+
+    <dl class="row">
+        <div class="form-group row">
+            <label asp-for="PublishedYear" class="col-sm-2 col-form-label"></label>
+            @Html.DisplayFor(model => model.PublishedYear)
+        </div>
+    </dl>
+
+    
+    <a asp-action="Index" asp-controller="Book" class="btn btn-success">Back</a>
+</div>
