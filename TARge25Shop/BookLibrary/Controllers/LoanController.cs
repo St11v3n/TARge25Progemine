@@ -71,7 +71,7 @@ namespace BookLibrary.Controllers
                 ReturnDate = loan.ReturnDate
             };
 
-            return View(vm);
+            return View("SaveReturnDate",vm);
 
 
         }
