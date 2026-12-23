@@ -62,7 +62,7 @@ namespace BookLibrary.Controllers
                 return NotFound();
             }
 
-            var vm = new LoanDeleteViewModel
+            var vm = new LoanUpdateViewModel
             {
                 Id = id,
                 BookId = loan.BookId,
