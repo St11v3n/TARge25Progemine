@@ -89,5 +89,28 @@ namespace BookLibrary.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        [HttpGet]
+        public async Task <IActionResult> Details (Guid id)
+        {
+            var details = await _readerServices.GetReaderById(id);
+
+            if (details == null)
+            {
+                return NotFound();
+            }
+
+            var vm = new ReaderDetailsViewModel
+            {
+                Id = details.Id,
+                FullName = details.FullName,
+                Email = details.Email
+            };
+
+            return View("Details", vm);
+        
+
+
+        }
+
     }
 }
