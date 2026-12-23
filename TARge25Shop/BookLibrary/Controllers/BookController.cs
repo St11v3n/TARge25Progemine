@@ -97,7 +97,7 @@ namespace BookLibrary.Controllers
 
             vm.IsAvailable = find_book_by_title.IsAvailable;
 
-            return View(vm);
+            return View("BookByTitle", vm);
 
         }
 
