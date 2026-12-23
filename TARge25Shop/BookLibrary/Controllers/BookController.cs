@@ -121,7 +121,7 @@ namespace BookLibrary.Controllers
                 IsAvailable = book.IsAvailable
             };
 
-            return View(vm);
+            return View("BookChangeTitle", vm);
 
 
         }
@@ -139,6 +139,8 @@ namespace BookLibrary.Controllers
             };
 
             var result = await _bookServices.ChangeTitle(dto);
+
+            
 
             return RedirectToAction(nameof(Index));
         }
