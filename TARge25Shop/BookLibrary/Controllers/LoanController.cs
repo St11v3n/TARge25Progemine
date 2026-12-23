@@ -48,7 +48,7 @@ namespace BookLibrary.Controllers
             var result = get_loans_by_reader_id.Select(x => new LoanDetailsViewModel
             { Id = x.Id, BookId = x.BookId, ReaderId = x.ReaderId, LoanDate = x.LoanDate, ReturnDate = x.ReturnDate }).ToList();
 
-            return View(result);
+            return View("LoansByReaderId", result);
 
         }
 
