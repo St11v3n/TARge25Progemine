@@ -4,7 +4,8 @@ using System.Text;
 
 namespace BookLibrary.Test
 {
-    internal class BookLibraryTest
+    public class BookLibraryTest :TestBase
     {
+
     }
 }
