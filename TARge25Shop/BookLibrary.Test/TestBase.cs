@@ -13,7 +13,7 @@ using System.Text;
 
 namespace BookLibrary.Test
 {
-    internal class TestBase
+    public abstract class TestBase
     {
     }
 }
