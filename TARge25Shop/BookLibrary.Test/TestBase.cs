@@ -16,5 +16,12 @@ namespace BookLibrary.Test
     public abstract class TestBase
     {
         protected IServiceProvider serviceProvider {  get; set; }
+
+        protected TestBase()
+        {
+            var services = new ServiceCollection();
+            SetupServices(services);
+            serviceProvider = services.BuildServiceProvider();
+        }
     }
 }
