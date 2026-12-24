@@ -54,5 +54,17 @@ namespace BookLibrary.Test
                 services.AddSingleton(macros);
             }
         }
+
+        protected T Svc<T>()
+        {
+            return serviceProvider.GetService<T>();
+        }
+
+        public void Dispose()
+        {
+
+        }
+
+
     }
 }
