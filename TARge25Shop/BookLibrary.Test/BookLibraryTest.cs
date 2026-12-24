@@ -7,6 +7,62 @@ namespace BookLibrary.Test
 {
     public class BookLibraryTest : TestBase
     {
+        private BookDto BookA()
+        {
+            return new BookDto
+            {
+                Id = Guid.NewGuid(),
+                Title = "Tarkvara testimine",
+                Author = "Mari Tamm",
+                PublishedYear = 2020,
+                IsAvailable = true
+            };
+        }
 
+        private BookDto BookB()
+        {
+            return new BookDto
+            {
+                Id = Guid.NewGuid(),
+                Title = "Andmebaaside alused",
+                Author = "Jaan Kask",
+                PublishedYear = 2010,
+                IsAvailable = true
+            };
+        }
+
+        private BookDto BookC()
+        {
+            return new BookDto
+            {
+                Id = Guid.NewGuid(),
+                Title = "Veebirakendused",
+                Author = "Liis Saar",
+                PublishedYear = 2020,
+                IsAvailable = true
+            };
+        }
+
+        private ReaderDto ReaderA()
+        {
+            return new ReaderDto
+            {
+                Id = Guid.NewGuid(),
+                FullName = "Kati Kask",
+                Email = "kati.kask@example.test"
+            };
+        }
+
+        private LoanDto Loan(BookDto BookB, ReaderDto ReaderA)
+        {
+            return new LoanDto
+            {
+                Id = Guid.NewGuid(),
+                BookId = BookB.Id,
+                ReaderId = ReaderA.Id,
+                LoanDate = DateTime.Now,
+                ReturnDate = null
+            };
+        }
     }
 }
