@@ -15,5 +15,6 @@ namespace BookLibrary.Test
 {
     public abstract class TestBase
     {
+        protected IServiceProvider serviceProvider {  get; set; }
     }
 }
