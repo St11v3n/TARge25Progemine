@@ -34,7 +34,7 @@ namespace BookLibrary.Test
 
             services.AddDbContext<BookLibraryContext>(x =>
             {
-                x.UseInMemoryDatabase("TEST");
+                x.UseInMemoryDatabase(Guid.NewGuid().ToString());
                 x.ConfigureWarnings(b => b.Ignore(InMemoryEventId.TransactionIgnoredWarning));
             });
 
