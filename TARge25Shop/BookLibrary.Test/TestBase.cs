@@ -23,5 +23,22 @@ namespace BookLibrary.Test
             SetupServices(services);
             serviceProvider = services.BuildServiceProvider();
         }
+
+
+        public virtual void SetupServices(IServiceCollection services)
+        {
+            services.AddScoped<IBookServices, BookServices>();
+            services.AddScoped<ILoanServices, LoanServices>();
+            services.AddScoped<IReaderServices, ReaderServices>();
+            services.AddScoped<IHostEnvironment, MockIHostEnvironment>();
+
+            services.AddDbContext<BookLibraryContext>(x =>
+            {
+                x.UseInMemoryDatabase("TEST");
+                x.ConfigureWarnings(b => b.Ignore(InMemoryEventId.TransactionIgnoredWarning));
+            });
+
+            RegisterMacros(services);
+        }
     }
 }
