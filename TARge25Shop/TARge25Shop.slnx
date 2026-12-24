@@ -2,6 +2,7 @@
   <Project Path="BookLibrary.ApplicationServices/BookLibrary.ApplicationServices.csproj" Id="e0f9075b-abf6-4e32-8637-d7ac91ed81a8" />
   <Project Path="BookLibrary.Core/BookLibrary.Core.csproj" Id="6c629a97-bdb8-4adf-831b-ed777c9c74a9" />
   <Project Path="BookLibrary.Data/BookLibrary.Data.csproj" Id="5b38793c-f66a-4a40-973a-3b00b48ec7ce" />
+  <Project Path="BookLibrary.Test/BookLibrary.Test.csproj" Id="10816db8-f08f-48ca-94d2-26161eb13929" />
   <Project Path="BookLibrary/BookLibrary.csproj" Id="beea56df-ea9b-460d-b5ac-4091dcb2bcbc" />
   <Project Path="TARge25Shop.ApplicationServices/TARge25Shop.ApplicationServices.csproj" Id="5d199b12-8f47-410b-92c9-ae937bd36d64" />
   <Project Path="TARge25Shop.Core/TARge25Shop.Core.csproj" Id="aeba3b55-cb12-4f80-9d79-95dc09aff827" />
