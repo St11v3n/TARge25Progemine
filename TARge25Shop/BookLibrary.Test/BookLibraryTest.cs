@@ -183,6 +183,45 @@ namespace BookLibrary.Test
 
         }
 
+        [Fact]
+        public async Task Should_FindAllLoansBySpecificReaderId_WhenThatSpecificReaderIdIsProvided()
+        {
+            //arrange
+            var reader1 = await Svc<IReaderServices>().Create(ReaderA());
+
+            var reader2 = await Svc<IReaderServices>().Create(new ReaderDto
+            {
+                Id = Guid.NewGuid(),
+                FullName = "Darkwing Duck",
+                Email = "darkwing.duck@forreal.test"
+            });
+
+            var bookA = await Svc<IBookServices>().Create(BookA());
+
+            var bookB = await Svc<IBookServices>().Create(BookB());
+
+            var bookC = await Svc<IBookServices>().Create(BookC());
+
+            var reader1_loan1 = await Svc<ILoanServices>().Create(Loan(bookA, reader1));
+            var reader1_loan2 = await Svc<ILoanServices>().Create(Loan(bookB, reader1));
+
+            var reader2_loan =  await Svc<ILoanServices>().Create(Loan(bookC, reader2));
+
+            await Svc<ILoanServices>().MarkTheBookAsReturnedAndSaveTheReturnDate(reader1_loan1.Id);
+
+            //act
+            var reader1_all_loans = await Svc<ILoanServices>().FindAllLoansByReaderId(reader1.Id);
+
+            //assert
+            Assert.Equal(2, reader1_all_loans.Count);
+            Assert.Contains(reader1_all_loans, x => x.Id == reader1_loan1.Id && x.ReturnDate != null);
+            Assert.Contains(reader1_all_loans, x => x.Id == reader1_loan2.Id && x.ReturnDate == null);
+            Assert.DoesNotContain(reader1_all_loans, x => x.Id == reader2_loan.Id );
+
+
+
+        }
+
         private BookDto BookA()
         {
             return new BookDto
