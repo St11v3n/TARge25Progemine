@@ -222,6 +222,27 @@ namespace BookLibrary.Test
 
         }
 
+        [Fact]
+        public async Task Should_FindOnlyBooksWithPublishedYear2020_When2020IsTheProvidedPublishedYear()
+        {
+            //arrange
+            var bookA = await Svc<IBookServices>().Create(BookA());
+
+            var bookB = await Svc<IBookServices>().Create(BookB());
+
+            var bookC = await Svc<IBookServices>().Create(BookC());
+
+            //act
+            var book_with_publishedyear_2020 = await Svc<IBookServices>().FindBooksByPublishedYear(2020);
+
+            //assert
+            Assert.Equal(2, book_with_publishedyear_2020.Count);
+            Assert.Contains(book_with_publishedyear_2020, x => x.Id == bookA.Id);
+            Assert.Contains(book_with_publishedyear_2020, x => x.Id == bookC.Id);
+            Assert.DoesNotContain(book_with_publishedyear_2020, x => x.Id == bookB.Id);
+        }
+
+
         private BookDto BookA()
         {
             return new BookDto
