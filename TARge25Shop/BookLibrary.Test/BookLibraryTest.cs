@@ -84,6 +84,33 @@ namespace BookLibrary.Test
             Assert.Equal(active_loan.Id, active_loans[0].Id);
             Assert.DoesNotContain(active_loans, x => x.Id == returned_loan.Id);
         }
+
+        [Fact]
+        public async Task Should_ChangeTitleOfAnExistingBook_WhenExecutingChangeTitleMethod()
+        {
+            //arrange
+            var book = await Svc<IBookServices>().Create(BookA());
+
+            //act
+            await Svc<IBookServices>().ChangeTitle(new BookDto 
+            { 
+                Id = book.Id,
+                Title = "Olive Garden, The Holy Grail Of Bread Sticks",
+                Author = book.Author,
+                PublishedYear = book.PublishedYear,
+                IsAvailable = true
+            });
+
+            var updated_book = await Svc<IBookServices>().GetBookById(book.Id);
+
+            //assert
+            Assert.NotNull(updated_book);
+            Assert.Equal("Olive Garden, The Holy Grail Of Bread Sticks", updated_book.Title);
+
+
+
+        }
+
         private BookDto BookA()
         {
             return new BookDto
