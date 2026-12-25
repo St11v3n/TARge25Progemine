@@ -243,6 +243,27 @@ namespace BookLibrary.Test
         }
 
 
+        // Ei ole olemas meetod, mis otsib raamatuid autori kaudu, seetõttu kasutasin abiks GetAllBooks() meetodi ning tegin muutujat, mis paneb paika filtreerimist, mis otsib raamatu,
+        //mille autori väärtus on "Mari Tamm".
+        [Fact]
+        public async Task Should_FindBooksByAuthor_WhenAuthorNameMatches()
+        {
+            //arrange
+            var book = await Svc<IBookServices>().Create(BookA());
+
+            await Svc<IBookServices>().Create(BookB());
+
+            var find_all_books = await Svc<IBookServices>().GetAllBooks();
+
+            //act
+            var find_book_by_author = find_all_books.Where(x => x.Author == "Mari Tamm").ToList();
+
+            //assert
+            Assert.Single(find_book_by_author);
+            Assert.Equal(book.Id, find_book_by_author[0].Id);
+        }
+
+
         private BookDto BookA()
         {
             return new BookDto
