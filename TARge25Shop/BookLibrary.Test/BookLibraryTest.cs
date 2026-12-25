@@ -11,6 +11,22 @@ namespace BookLibrary.Test
 {
     public class BookLibraryTest : TestBase
     {
+
+        [Fact]
+        public async Task Should_CreateNewBookAndSave_WhenIsAvailableIsTrue()
+        {
+            //arrange
+            
+
+            //act
+
+            var result = await Svc<IBookServices>().Create(BookA());
+            var check_book = await Svc<IBookServices>().GetBookById(result.Id);
+
+            //assert
+            Assert.NotNull(check_book);
+            Assert.True(result.IsAvailable == true);
+        }
         private BookDto BookA()
         {
             return new BookDto
