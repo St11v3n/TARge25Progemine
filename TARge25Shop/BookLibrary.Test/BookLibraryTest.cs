@@ -131,6 +131,18 @@ namespace BookLibrary.Test
             Assert.NotNull(save_return_date.ReturnDate);
         }
 
+        [Fact]
+        public async Task Should_BeAbleToFindReader_WhenCreatingAndSaving()
+        {
+            //arrange
+            var reader = await Svc<IReaderServices>().Create(ReaderA());
+
+            //act
+            var find_reader = await Svc<IReaderServices>().GetReaderById(reader.Id);
+
+            //assert
+            Assert.NotNull(find_reader);
+        }
         private BookDto BookA()
         {
             return new BookDto
