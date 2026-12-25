@@ -111,6 +111,26 @@ namespace BookLibrary.Test
 
         }
 
+        [Fact]
+        public async Task Should_ChangeIsAvailableToTrue_WhenSavingAReturnDate()
+        {
+            //arrange
+            var book = await Svc<IBookServices>().Create(BookB());
+
+            var reader = await Svc<IReaderServices>().Create(ReaderA());
+
+            var loan = await Svc<ILoanServices>().Create(Loan(book, reader));
+
+            //act
+            var save_return_date = await Svc<ILoanServices>().MarkTheBookAsReturnedAndSaveTheReturnDate(loan.Id);
+
+            var updated_book = await Svc<IBookServices>().GetBookById(book.Id);
+
+            //assert
+            Assert.True(updated_book.IsAvailable);
+            Assert.NotNull(save_return_date.ReturnDate);
+        }
+
         private BookDto BookA()
         {
             return new BookDto
