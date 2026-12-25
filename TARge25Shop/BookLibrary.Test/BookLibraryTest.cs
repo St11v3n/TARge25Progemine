@@ -40,6 +40,20 @@ namespace BookLibrary.Test
             //assert
             Assert.NotNull(check_book_by_title);
         }
+
+        [Fact]
+        public async Task ShouldNot_GetBookByTitle_WhenTitleDoesntExist()
+        {
+            //arrange
+            var book = await Svc<IBookServices>().Create(BookB());
+
+
+            //act
+            var check_book_by_title = await Svc<IBookServices>().FindABookByTitle("Olive Garden, The Holy Grail Of Bread Sticks");
+
+            //assert
+            Assert.Null(check_book_by_title);
+        }
         private BookDto BookA()
         {
             return new BookDto
