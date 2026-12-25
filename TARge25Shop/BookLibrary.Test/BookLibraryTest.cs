@@ -1,6 +1,10 @@
-﻿using BookLibrary.Core.Dto;
+﻿using BookLibrary.Core.Domain;
+using BookLibrary.Core.Dto;
+using BookLibrary.Core.ServiceInterface;
+using Microsoft.Identity.Client;
 using System;
 using System.Collections.Generic;
+using System.Reflection.PortableExecutable;
 using System.Text;
 
 namespace BookLibrary.Test
