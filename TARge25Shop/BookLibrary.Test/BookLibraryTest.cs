@@ -163,6 +163,26 @@ namespace BookLibrary.Test
             Assert.Null(delete_book);
             Assert.NotNull(check_book);
         }
+
+        [Fact]
+        public async Task Should_DeleteBook_WhenItIsntBorrowed()
+        {
+
+            //arrange
+            var book = await Svc<IBookServices>().Create(BookA());
+
+            
+
+            //act
+             await Svc<IBookServices>().Delete(book.Id);
+
+            var check_book = await Svc<IBookServices>().GetBookById(book.Id);
+
+            //assert
+            Assert.Null(check_book);
+
+        }
+
         private BookDto BookA()
         {
             return new BookDto
