@@ -143,6 +143,26 @@ namespace BookLibrary.Test
             //assert
             Assert.NotNull(find_reader);
         }
+
+        [Fact]
+        public async Task ShouldNot_DeleteBook_WhenItIsBorrowed()
+        {
+            //arrange
+            var book = await Svc<IBookServices>().Create(BookB());
+
+            var reader = await Svc<IReaderServices>().Create(ReaderA());
+
+            var loan = await Svc<ILoanServices>().Create(Loan(book, reader));
+
+            //act
+            var delete_book = await Svc<IBookServices>().Delete(book.Id);
+
+            var check_book = await Svc<IBookServices>().GetBookById(book.Id);
+
+            //assert
+            Assert.Null(delete_book);
+            Assert.NotNull(check_book);
+        }
         private BookDto BookA()
         {
             return new BookDto

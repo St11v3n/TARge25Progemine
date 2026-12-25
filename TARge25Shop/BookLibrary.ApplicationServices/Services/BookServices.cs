@@ -100,7 +100,7 @@ namespace BookLibrary.ApplicationServices.Services
 
             if (result.IsAvailable == false)
             {
-                throw new Exception("Book is being borrowed, hence cant be deleted.");
+                return null;
             }
 
             _context.Books.Remove(result);
