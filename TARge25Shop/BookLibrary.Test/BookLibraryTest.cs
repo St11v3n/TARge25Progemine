@@ -54,6 +54,36 @@ namespace BookLibrary.Test
             //assert
             Assert.Null(check_book_by_title);
         }
+
+        //Ei ole olemas meetod, mis otsib laenutusi selle järgi, et neil ReturnDate on puudu, seetõttu võtsin abiks GetAllLoans() meetodi ning koostasin muutujat, mis paneb paika
+        //filtreerimist, mis otsib laenutusi, kus ReturnDate- i väärtus on null.
+        [Fact]
+        public async Task Should_FindLoansWithMissingReturnDate_WhenLoanIsActive()
+        {
+            //arrange
+
+            var bookA = await Svc<IBookServices>().Create(BookA());
+
+            var bookB = await Svc<IBookServices>().Create(BookB());
+
+            var readerA = await Svc<IReaderServices>().Create(ReaderA());
+
+            var active_loan = await Svc<ILoanServices>().Create(Loan(bookB, readerA));
+
+            var returned_loan = await Svc<ILoanServices>().Create(Loan(bookA, readerA));
+
+            await Svc<ILoanServices>().MarkTheBookAsReturnedAndSaveTheReturnDate(returned_loan.Id);
+
+            //act
+            var all_loans = await Svc<ILoanServices>().GetAllLoans();
+
+            var active_loans = all_loans.Where(x => x.ReturnDate == null).ToList();
+
+            //assert
+            Assert.Single(active_loans);
+            Assert.Equal(active_loan.Id, active_loans[0].Id);
+            Assert.DoesNotContain(active_loans, x => x.Id == returned_loan.Id);
+        }
         private BookDto BookA()
         {
             return new BookDto
