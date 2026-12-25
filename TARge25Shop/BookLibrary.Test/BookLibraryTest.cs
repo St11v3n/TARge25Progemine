@@ -27,6 +27,19 @@ namespace BookLibrary.Test
             Assert.NotNull(check_book);
             Assert.True(result.IsAvailable == true);
         }
+
+        [Fact]
+        public async Task Should_GetBookByTitle_WhenCorrectTitleIsProvided()
+        {
+            //arrange
+            var book = await Svc<IBookServices>().Create(BookB());
+
+            //act
+            var check_book_by_title = await Svc<IBookServices>().FindABookByTitle(book.Title);
+
+            //assert
+            Assert.NotNull(check_book_by_title);
+        }
         private BookDto BookA()
         {
             return new BookDto
