@@ -268,7 +268,7 @@ namespace BookLibrary.Test
         {
             return new BookDto
             {
-                Id = Guid.NewGuid(),
+                
                 Title = "Tarkvara testimine",
                 Author = "Mari Tamm",
                 PublishedYear = 2020,
@@ -280,7 +280,7 @@ namespace BookLibrary.Test
         {
             return new BookDto
             {
-                Id = Guid.NewGuid(),
+                
                 Title = "Andmebaaside alused",
                 Author = "Jaan Kask",
                 PublishedYear = 2010,
@@ -292,7 +292,7 @@ namespace BookLibrary.Test
         {
             return new BookDto
             {
-                Id = Guid.NewGuid(),
+                
                 Title = "Veebirakendused",
                 Author = "Liis Saar",
                 PublishedYear = 2020,
@@ -304,19 +304,19 @@ namespace BookLibrary.Test
         {
             return new ReaderDto
             {
-                Id = Guid.NewGuid(),
+                
                 FullName = "Kati Kask",
                 Email = "kati.kask@example.test"
             };
         }
 
-        private LoanDto Loan(BookDto BookB, ReaderDto ReaderA)
+        private LoanDto Loan(Book book, Reader reader)
         {
             return new LoanDto
             {
-                Id = Guid.NewGuid(),
-                BookId = BookB.Id,
-                ReaderId = ReaderA.Id,
+                
+                BookId = book.Id,
+                ReaderId = reader.Id,
                 LoanDate = DateTime.Now,
                 ReturnDate = null
             };
